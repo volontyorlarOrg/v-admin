@@ -335,6 +335,12 @@ export const profileSnapshotSchema = z.object({
   region: optional(z.string()),
   hometownRegion: optional(z.string()),
   city: optional(z.string()),
+  mahalla: optional(
+    z.object({
+      id: z.string(),
+      name: z.object({ uz: z.string(), ru: z.string(), en: z.string() }),
+    }),
+  ),
   school: optional(z.string()),
   gradeYear: optional(z.string()),
   languages: optional(z.array(z.string())),

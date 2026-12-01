@@ -584,6 +584,7 @@
       "region": "Region",
       "hometownRegion": "Hometown region",
       "city": "City or district",
+      "mahalla": "Mahalla (not public)",
       "school": "School",
       "gradeYear": "Year or grade",
       "languages": "Languages",

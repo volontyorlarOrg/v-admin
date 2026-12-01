@@ -19,6 +19,7 @@ export const PROFILE_FIELD_KEYS = [
   "region",
   "hometownRegion",
   "city",
+  "mahalla",
   "school",
   "gradeYear",
   "languages",
@@ -60,6 +61,7 @@ export function VolunteerProfile({
   status,
   regionName,
   languageName,
+  placeName = (name) => name.uz,
   completion,
 }: {
   identity: {
@@ -72,6 +74,7 @@ export function VolunteerProfile({
   status?: { label: string; tone: StatusTone; note?: string | undefined };
   regionName: (region: string) => string;
   languageName: (code: string) => string;
+  placeName?: (name: { uz: string; ru: string; en: string }) => string;
   completion?: { share: number; label: string } | undefined;
 }) {
   const username = handleText(identity.username ?? profile.username);
@@ -87,6 +90,7 @@ export function VolunteerProfile({
       profile.hometownRegion ? regionName(profile.hometownRegion) : null,
     ],
     ["city", profile.city?.trim() || null],
+    ["mahalla", profile.mahalla ? placeName(profile.mahalla.name) : null],
     ["school", profile.school?.trim() || null],
     ["gradeYear", profile.gradeYear?.trim() || null],
     ["languages", profile.languages?.map(languageName).join(", ") || null],

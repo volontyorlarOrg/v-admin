@@ -244,6 +244,13 @@ export default async function UserPage({ params }: PageProps<"/[locale]/users/[i
               identity={{ name, username: user.username, avatarUrl: user.avatarUrl }}
               profile={user.profile ?? {}}
               labels={profileLabels}
+              placeName={(placeName) =>
+                (locale === "ru"
+                  ? placeName.ru
+                  : locale === "en"
+                    ? placeName.en
+                    : "") || placeName.uz
+              }
               {...(completion
                 ? {
                     completion: {

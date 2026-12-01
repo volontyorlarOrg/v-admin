@@ -83,4 +83,28 @@ describe("VolunteerProfile", () => {
       screen.getAllByRole("link").map((link) => link.getAttribute("href")),
     ).toEqual(["https://t.me/dilnoza_k", "https://portfolio.example/dilnoza"]);
   });
+
+  it("names the mahalla in the reader's language for an administrator and leaves it out when there is none", () => {
+    const { unmount } = render(
+      <VolunteerProfile
+        identity={{ name: "Dilnoza Karimova" }}
+        profile={{
+          mahalla: {
+            id: "mahalla-4021",
+            name: { uz: "Bunyodkor MFY", ru: "Махалля Бунёдкор", en: "Bunyodkor" },
+          },
+        }}
+        labels={labels}
+        regionName={(region) => region}
+        languageName={(code) => code}
+        placeName={(name) => name.ru}
+      />,
+    );
+    expect(screen.getByText("label:mahalla")).toBeInTheDocument();
+    expect(screen.getByText("Махалля Бунёдкор")).toBeInTheDocument();
+    unmount();
+
+    renderProfile({ name: "Dilnoza Karimova" }, { city: "Chilonzor" });
+    expect(screen.queryByText("label:mahalla")).toBeNull();
+  });
 });

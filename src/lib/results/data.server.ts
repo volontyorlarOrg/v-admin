@@ -67,6 +67,7 @@ export async function deskApplicants(
     const snapshot = application.profileSnapshot;
     const profile = snapshot
       ? PROFILE_FIELD_KEYS.flatMap((key) => {
+          if (key === "mahalla") return [];
           const value = snapshot[key];
           if (
             value === undefined ||
