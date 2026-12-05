@@ -683,6 +683,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/profile/place": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Confirm where the volunteer lives and studies: district, education type and institution */
+        put: operations["ProfilesController_updatePlace"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/profile/visibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Choose which optional profile details others can see */
+        put: operations["ProfilesController_updateVisibility"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/directories/districts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the districts and cities of every region (SOATO codes) */
+        get: operations["DirectoriesController_districts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/directories/mahallas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the mahallas of one district or city, from the Mahalla AI directory */
+        get: operations["DirectoriesController_mahallas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/directories/institutions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search the school or university directory. Schools are listed by district or region. */
+        get: operations["DirectoriesController_institutions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/organizations": {
         parameters: {
             query?: never;
@@ -1667,6 +1752,364 @@ export interface paths {
         };
         /** List active volunteers by experience points */
         get: operations["LeaderboardController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/leaderboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The top ten volunteers with a public profile, for the marketing site: name, username, photo and XP only. */
+        get: operations["PublicLeaderboardController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your issued certificates, valid and revoked, newest first, across merged accounts */
+        get: operations["CertificatesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/certificates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of your issued certificates */
+        get: operations["CertificatesController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/certificates/{id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download one of your valid certificates as an A4 PDF */
+        get: operations["CertificatesController_pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/certificates/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Verify a certificate by its code: valid or revoked, for anyone who has the code */
+        get: operations["PublicCertificatesController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/certificates/{code}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download a valid certificate by its code */
+        get: operations["PublicCertificatesController_pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/profiles/{username}/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Issued certificates on a public volunteer profile, newest first, at most 50 */
+        get: operations["PublicCertificatesController_profile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/org/certificates/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Events whose participants can receive certificates, with certificate counts per event */
+        get: operations["OrgCertificatesController_events"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/org/opportunities/{id}/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Verified attendees of one of this organization’s opportunities and their latest certificate */
+        get: operations["OrgCertificatesController_vacancyRoster"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/org/past-event-rosters/{id}/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Approved participants of one of this organization’s past events and their latest certificate */
+        get: operations["OrgCertificatesController_pastEventRoster"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/org/certificate-batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Certificate batches this organization sent, newest first */
+        get: operations["OrgCertificatesController_batches"];
+        put?: never;
+        /** Send certificates of participation for administrator review; repeating a submissionId returns the same batch */
+        post: operations["OrgCertificatesController_createBatch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/org/certificate-batches/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One certificate batch and its certificates */
+        get: operations["OrgCertificatesController_batch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/org/certificates/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw a certificate that still waits for review */
+        post: operations["OrgCertificatesController_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/certificate-batches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Certificate batches organisations sent, waiting ones first */
+        get: operations["AdminCertificatesController_batches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/certificate-batches/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One certificate batch and every certificate in it */
+        get: operations["AdminCertificatesController_batch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/certificate-batches/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve or reject every waiting certificate of a batch; approval skips the ones no longer eligible */
+        post: operations["AdminCertificatesController_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/certificates/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Issue one certificate, optionally correcting or removing its praise */
+        post: operations["AdminCertificatesController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/certificates/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Turn one waiting certificate down with a reason */
+        post: operations["AdminCertificatesController_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/certificates/{id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke an issued certificate with a reason */
+        post: operations["AdminCertificatesController_revoke"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/certificates/{id}/praise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Write, correct or remove the praise of a waiting or issued certificate */
+        put: operations["AdminCertificatesController_praise"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/users/{id}/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every certificate of a volunteer, in any status */
+        get: operations["AdminCertificatesController_userCertificates"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3136,6 +3579,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/public/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Count the active volunteers for the marketing site. Carries no names, usernames or avatars. */
+        get: operations["PublicStatsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/opportunities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Published opportunities for the marketing site: open ones newest first, or finished ones latest first. */
+        get: operations["PublicOpportunitiesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/opportunities/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One published opportunity for its public page */
+        get: operations["PublicOpportunitiesController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/public/opportunity-sitemap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every published opportunity slug with its last change, for the sitemap. */
+        get: operations["PublicOpportunitySitemapController_sitemap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/blog": {
         parameters: {
             query?: never;
@@ -3467,7 +3978,7 @@ export interface components {
             /** @enum {string} */
             locale: "uz" | "ru" | "en";
             /** @enum {string} */
-            version: "2026-11-18";
+            version: "2026-12-01";
             /** @enum {boolean} */
             accepted: true;
         };
@@ -3479,6 +3990,7 @@ export interface components {
         LegalStateDto: {
             version: string;
             accepted: boolean;
+            pendingOnboarding: boolean;
             leaderboard: boolean;
             publicProfile: boolean;
         };
@@ -3637,7 +4149,11 @@ export interface components {
             fullName: string;
             /** @default  */
             bio: string;
-            /** @default  */
+            /**
+             * @deprecated
+             * @description Free text kept for older clients. Ignored once the profile has an education type.
+             * @default
+             */
             school: string;
             /** @default  */
             gradeYear: string;
@@ -3648,8 +4164,20 @@ export interface components {
              * @enum {string|null}
              */
             hometownRegion?: "andijan" | "bukhara" | "fergana" | "jizzakh" | "kashkadarya" | "khorezm" | "namangan" | "navoiy" | "samarkand" | "sirdaryo" | "surkhandarya" | "tashkent-region" | "tashkent-city" | "karakalpakstan" | null;
-            /** @default  */
+            /**
+             * @deprecated
+             * @description Free text kept for older clients. Ignored once the profile has a district.
+             * @default
+             */
             city: string;
+            /** @description SOATO code of the district or city the volunteer lives in now. Sets `region` to its region. */
+            districtId?: string | null;
+            /** @description A mahalla of `districtId` from the directory (`mahalla-<id>`), or `mahalla-<SOATO>-other` when it is not listed. Private: only the volunteer and administrators see it, never a public profile or an organisation. Cleared when the district changes. */
+            mahallaId?: string | null;
+            /** @enum {string|null} */
+            educationType?: "school" | "university" | "gap_year" | null;
+            /** @description A school or university from the directory, matching `educationType`. A numbered school of a district (`school-<SOATO>-<number>`) or its other school (`school-<SOATO>-other`) is accepted and added to the directory. A university the directory lacks is chosen as `university-<region>-other`, for the region the volunteer lives in. */
+            institutionId?: string | null;
             /** @default [] */
             languages: string[];
             /** @default [] */
@@ -3676,10 +4204,69 @@ export interface components {
             linkedin: string;
             /** @default [] */
             links: string[];
-            /** @description Optional parts kept off the profile others see. Omit to keep the stored choice. */
-            hiddenFields?: ("bio" | "region" | "hometownRegion" | "city" | "school" | "gradeYear" | "languages" | "phone" | "telegram" | "instagram" | "linkedin" | "links" | "joined" | "activity")[];
+            /** @description Optional parts kept off the profile others see. Omit to keep the stored choice. Parts that are always public are accepted and ignored. */
+            hiddenFields?: ("hometownRegion" | "gradeYear" | "phone" | "telegram" | "instagram" | "linkedin")[];
             /** @description Confirms publishing contact details that were previously hidden. */
             confirmContactPublication?: boolean;
+        };
+        UpdateProfilePlaceDto: {
+            /**
+             * @description Checked against the district when sent.
+             * @enum {string}
+             */
+            region?: "andijan" | "bukhara" | "fergana" | "jizzakh" | "kashkadarya" | "khorezm" | "namangan" | "navoiy" | "samarkand" | "sirdaryo" | "surkhandarya" | "tashkent-region" | "tashkent-city" | "karakalpakstan";
+            /** @description SOATO code of the district or city. */
+            districtId: string;
+            /** @description A mahalla of `districtId`, or `mahalla-<SOATO>-other`. Omit to keep it while the district stays the same. */
+            mahallaId?: string | null;
+            /** @enum {string} */
+            educationType: "school" | "university" | "gap_year";
+            /** @description Required unless `educationType` is `gap_year`. */
+            institutionId?: string;
+            gradeYear?: string;
+        };
+        UpdateProfileVisibilityDto: {
+            /** @description Optional parts kept off the profile others see. Parts that are always public are accepted and ignored. */
+            hiddenFields: ("hometownRegion" | "gradeYear" | "phone" | "telegram" | "instagram" | "linkedin")[];
+            /** @description Confirms publishing contact details that were previously hidden. */
+            confirmContactPublication?: boolean;
+        };
+        LocalizedNameDto: {
+            uz: string;
+            ru: string;
+            en: string;
+        };
+        DistrictDto: {
+            id: string;
+            name: components["schemas"]["LocalizedNameDto"];
+            /** @enum {string} */
+            region: "andijan" | "bukhara" | "fergana" | "jizzakh" | "kashkadarya" | "khorezm" | "namangan" | "navoiy" | "samarkand" | "sirdaryo" | "surkhandarya" | "tashkent-region" | "tashkent-city" | "karakalpakstan";
+            /** @enum {string} */
+            kind: "district" | "city";
+        };
+        DistrictListDto: {
+            items: components["schemas"]["DistrictDto"][];
+        };
+        MahallaDto: {
+            id: string;
+            name: components["schemas"]["LocalizedNameDto"];
+            /** @description SOATO code of the district or city. */
+            districtId: string;
+        };
+        MahallaListDto: {
+            items: components["schemas"]["MahallaDto"][];
+        };
+        InstitutionDto: {
+            id: string;
+            name: components["schemas"]["LocalizedNameDto"];
+            /** @enum {string} */
+            type: "school" | "university";
+            /** @enum {string} */
+            region: "andijan" | "bukhara" | "fergana" | "jizzakh" | "kashkadarya" | "khorezm" | "namangan" | "navoiy" | "samarkand" | "sirdaryo" | "surkhandarya" | "tashkent-region" | "tashkent-city" | "karakalpakstan";
+            districtId: string | null;
+        };
+        InstitutionListDto: {
+            items: components["schemas"]["InstitutionDto"][];
         };
         CreateOrganizationDto: {
             name: string;
@@ -4071,6 +4658,8 @@ export interface components {
             acceptedResolved: number;
             acceptedUnconfirmed: number;
             standoutReviews: boolean;
+            /** @description Approved certificates across the merged accounts. */
+            certificates: number;
         };
         VolunteerRecordDto: {
             counts: components["schemas"]["RecordCountsDto"];
@@ -4117,10 +4706,26 @@ export interface components {
             xpAwarded?: number;
             countsTowardProgress?: boolean;
         };
+        XpDeductionDto: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description adjustment: an administrator took XP away; reset: the 2026 milestone XP reset.
+             * @enum {string}
+             */
+            kind: "adjustment" | "reset";
+            xp: number;
+            /** @description Why an administrator took it away; null for a reset. */
+            reason: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
         ParticipationHistoryDto: {
             /** @description Claimed rewards, separate from event participation and total. */
             rewards: components["schemas"]["CheckpointRewardHistoryDto"][];
             items: components["schemas"]["ParticipationEntryDto"][];
+            /** @description XP taken away outside events, newest first. No-show penalties stay on their items. */
+            deductions: components["schemas"]["XpDeductionDto"][];
             total: number;
         };
         ResolveAttendanceDto: {
@@ -4229,11 +4834,533 @@ export interface components {
              */
             total: number;
             /**
-             * @description Every active volunteer account, including those not ranked until they choose a username.
+             * @description Every volunteer account that was not merged into another, as the admin dashboard counts them, including deactivated accounts and those still to accept the terms.
              * @example 310
              */
             volunteerTotal: number;
             scoring: components["schemas"]["LeaderboardScoringDto"];
+        };
+        PublicLeaderboardEntryDto: {
+            /** @example 1 */
+            rank: number;
+            /** @example Aziza Karimova */
+            displayName: string;
+            /**
+             * @description Opens the public profile at /<username> on the marketing site
+             * @example aziza_uz
+             */
+            username: string;
+            /** Format: uri */
+            avatarUrl: string | null;
+            /** @example 365 */
+            xp: number;
+        };
+        PublicLeaderboardDto: {
+            /** @description The highest-XP volunteers whose public profile is on, at most ten. Ranks count only these volunteers. */
+            items: components["schemas"]["PublicLeaderboardEntryDto"][];
+        };
+        CertificateSummaryDto: {
+            /**
+             * @description The verification code in display form.
+             * @example 7K3M-9QXR-2B4N-HT6W
+             */
+            code: string;
+            /** @enum {string} */
+            status: "valid" | "revoked";
+            /** @example Spring park clean-up */
+            eventTitle: string;
+            /** @example Youth Volunteer Club */
+            organizationName: string;
+            /** Format: uri */
+            organizationLogoUrl: string | null;
+            /**
+             * Format: date
+             * @example 2026-11-14
+             */
+            eventDate: string;
+            /**
+             * @description Verified hours; null for competitions.
+             * @example 4.5
+             */
+            hours: number | null;
+            /** Format: date-time */
+            issuedAt: string;
+            hasPraise: boolean;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /** Format: uuid */
+            id: string;
+        };
+        CertificateListDto: {
+            items: components["schemas"]["CertificateSummaryDto"][];
+            total: number;
+        };
+        CertificateDetailDto: {
+            /**
+             * @description The verification code in display form.
+             * @example 7K3M-9QXR-2B4N-HT6W
+             */
+            code: string;
+            /** @enum {string} */
+            status: "valid" | "revoked";
+            /** @example Spring park clean-up */
+            eventTitle: string;
+            /** @example Youth Volunteer Club */
+            organizationName: string;
+            /** Format: uri */
+            organizationLogoUrl: string | null;
+            /**
+             * Format: date
+             * @example 2026-11-14
+             */
+            eventDate: string;
+            /**
+             * @description Verified hours; null for competitions.
+             * @example 4.5
+             */
+            hours: number | null;
+            /** Format: date-time */
+            issuedAt: string;
+            hasPraise: boolean;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /** Format: uuid */
+            id: string;
+            /** @example Gʻayrat Oʻrinov */
+            volunteerName: string;
+            praise: string | null;
+            /**
+             * @description Who the praise is credited to; administrator reads as the Volontyorlar team.
+             * @enum {string|null}
+             */
+            praiseBy: "organization" | "administrator" | null;
+            /**
+             * Format: uri
+             * @example https://volontyorlar.uz/verify/7K3M9QXR2B4NHT6W
+             */
+            verificationUrl: string;
+            /** Format: date-time */
+            revokedAt: string | null;
+        };
+        PublicCertificateDto: {
+            /**
+             * @description The verification code in display form.
+             * @example 7K3M-9QXR-2B4N-HT6W
+             */
+            code: string;
+            /** @enum {string} */
+            status: "valid" | "revoked";
+            /** @example Spring park clean-up */
+            eventTitle: string;
+            /** @example Youth Volunteer Club */
+            organizationName: string;
+            /** Format: uri */
+            organizationLogoUrl: string | null;
+            /**
+             * Format: date
+             * @example 2026-11-14
+             */
+            eventDate: string;
+            /**
+             * @description Verified hours; null for competitions.
+             * @example 4.5
+             */
+            hours: number | null;
+            /** Format: date-time */
+            issuedAt: string;
+            hasPraise: boolean;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /** @example Gʻayrat Oʻrinov */
+            volunteerName: string;
+            praise: string | null;
+            /**
+             * @description Who the praise is credited to; administrator reads as the Volontyorlar team.
+             * @enum {string|null}
+             */
+            praiseBy: "organization" | "administrator" | null;
+            /**
+             * Format: uri
+             * @example https://volontyorlar.uz/verify/7K3M9QXR2B4NHT6W
+             */
+            verificationUrl: string;
+            /** Format: date-time */
+            revokedAt: string | null;
+            /** @description Set only while the volunteer’s public profile is visible. */
+            volunteerUsername: string | null;
+        };
+        PublicCertificateSummaryDto: {
+            /**
+             * @description The verification code in display form.
+             * @example 7K3M-9QXR-2B4N-HT6W
+             */
+            code: string;
+            /** @enum {string} */
+            status: "valid" | "revoked";
+            /** @example Spring park clean-up */
+            eventTitle: string;
+            /** @example Youth Volunteer Club */
+            organizationName: string;
+            /** Format: uri */
+            organizationLogoUrl: string | null;
+            /**
+             * Format: date
+             * @example 2026-11-14
+             */
+            eventDate: string;
+            /**
+             * @description Verified hours; null for competitions.
+             * @example 4.5
+             */
+            hours: number | null;
+            /** Format: date-time */
+            issuedAt: string;
+            hasPraise: boolean;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+        };
+        PublicCertificateListDto: {
+            items: components["schemas"]["PublicCertificateSummaryDto"][];
+            total: number;
+        };
+        OrgCertificateEventCountsDto: {
+            /** @description Eligible participations on the event. */
+            participants: number;
+            /** @description Participations that never had a certificate. */
+            notSent: number;
+            /** @description Participations whose latest certificate was rejected. */
+            returned: number;
+            /** @description Participations whose certificate waits for review. */
+            pending: number;
+            /** @description Participations holding an approved certificate. */
+            approved: number;
+        };
+        OrgCertificateEventDto: {
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /**
+             * Format: uuid
+             * @description The opportunity id, or the past-event roster id.
+             */
+            id: string;
+            title: string;
+            /** Format: date */
+            eventDate: string;
+            /** @enum {string} */
+            state: "toIssue" | "waiting" | "issued";
+            counts: components["schemas"]["OrgCertificateEventCountsDto"];
+        };
+        OrgCertificateEventTotalsDto: {
+            toIssue: number;
+            waiting: number;
+            issued: number;
+        };
+        OrgCertificateEventPageDto: {
+            items: components["schemas"]["OrgCertificateEventDto"][];
+            page: number;
+            pageSize: number;
+            /** @description Events in the requested state. */
+            total: number;
+            /** @description Events per state for the same search, whatever the state. */
+            totals: components["schemas"]["OrgCertificateEventTotalsDto"];
+        };
+        OrgCertificateRosterEventDto: {
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: date */
+            eventDate: string;
+        };
+        OrgCertificateVolunteerDto: {
+            /** Format: uuid */
+            id: string;
+            displayName: string | null;
+            username: string;
+            /** Format: uri */
+            avatarUrl: string | null;
+        };
+        OrgLatestCertificateDto: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            status: "pending" | "approved" | "rejected" | "cancelled" | "revoked";
+            praise: string | null;
+            /** @description The administrator’s reason: why it was rejected, or why it was revoked. */
+            reviewNote: string | null;
+        };
+        OrgCertificateRosterRowDto: {
+            /**
+             * Format: uuid
+             * @description The attendance record id, or the past event id.
+             */
+            participationId: string;
+            volunteer: components["schemas"]["OrgCertificateVolunteerDto"];
+            /** @description Verified hours; null for competitions. */
+            hours: number | null;
+            /** @description The latest certificate of this participation. */
+            certificate: components["schemas"]["OrgLatestCertificateDto"] | null;
+        };
+        OrgCertificateRosterDto: {
+            event: components["schemas"]["OrgCertificateRosterEventDto"];
+            counts: components["schemas"]["OrgCertificateEventCountsDto"];
+            rows: components["schemas"]["OrgCertificateRosterRowDto"][];
+        };
+        CertificateRecipientDto: {
+            /**
+             * Format: uuid
+             * @description The attendance record id, or the past event id.
+             */
+            participationId: string;
+            /** @description Trimmed; blank means no praise. */
+            praise?: string | null;
+        };
+        CreateCertificateBatchDto: {
+            /**
+             * Format: uuid
+             * @description Chosen by the client; repeating it returns the same batch.
+             */
+            submissionId: string;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /**
+             * Format: uuid
+             * @description The opportunity id, or the past-event roster id.
+             */
+            eventId: string;
+            recipients: components["schemas"]["CertificateRecipientDto"][];
+        };
+        OrgCertificateBatchCountsDto: {
+            total: number;
+            /** @description Certificates that carry praise. */
+            praised: number;
+            pending: number;
+            approved: number;
+            rejected: number;
+            cancelled: number;
+            revoked: number;
+        };
+        OrgBatchCertificateDto: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * Format: uuid
+             * @description The attendance record id, or the past event id.
+             */
+            participationId: string;
+            volunteer: components["schemas"]["OrgCertificateVolunteerDto"];
+            /** @description Hours the certificate carries; null for competitions. */
+            hours: number | null;
+            /** @enum {string} */
+            status: "pending" | "approved" | "rejected" | "cancelled" | "revoked";
+            praise: string | null;
+            /** @enum {string|null} */
+            praiseBy: "organization" | "administrator" | null;
+            /** @description The administrator’s reason: why it was rejected, or why it was revoked. */
+            reviewNote: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            reviewedAt: string | null;
+            /** Format: date-time */
+            revokedAt: string | null;
+        };
+        OrgCertificateBatchDto: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /**
+             * Format: uuid
+             * @description The opportunity id, or the past-event roster id.
+             */
+            eventId: string;
+            title: string;
+            /** Format: date */
+            eventDate: string;
+            /** Format: date-time */
+            createdAt: string;
+            counts: components["schemas"]["OrgCertificateBatchCountsDto"];
+            certificates: components["schemas"]["OrgBatchCertificateDto"][];
+        };
+        OrgCertificateBatchSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /**
+             * Format: uuid
+             * @description The opportunity id, or the past-event roster id.
+             */
+            eventId: string;
+            title: string;
+            /** Format: date */
+            eventDate: string;
+            /** Format: date-time */
+            createdAt: string;
+            counts: components["schemas"]["OrgCertificateBatchCountsDto"];
+        };
+        OrgCertificateBatchPageDto: {
+            items: components["schemas"]["OrgCertificateBatchSummaryDto"][];
+            page: number;
+            pageSize: number;
+            total: number;
+        };
+        CertificateBatchOrganizationDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        CertificateBatchCountsDto: {
+            total: number;
+            /** @description Certificates that carry praise. */
+            praised: number;
+            pending: number;
+            approved: number;
+            rejected: number;
+            cancelled: number;
+            revoked: number;
+        };
+        AdminCertificateBatchSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: date */
+            eventDate: string;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /**
+             * Format: uuid
+             * @description The opportunity (vacancy) or the past-event roster (pastEvent) the batch was issued for.
+             */
+            eventId: string;
+            organization: components["schemas"]["CertificateBatchOrganizationDto"];
+            counts: components["schemas"]["CertificateBatchCountsDto"];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AdminCertificateBatchPageDto: {
+            items: components["schemas"]["AdminCertificateBatchSummaryDto"][];
+            page: number;
+            pageSize: number;
+            total: number;
+            /** @description Batches with a certificate still waiting. */
+            waiting: number;
+        };
+        AdminCertificatePersonDto: {
+            /** Format: uuid */
+            id: string;
+            displayName: string | null;
+            username: string;
+            /** Format: uri */
+            avatarUrl: string | null;
+        };
+        CertificateReissueDto: {
+            /** Format: date-time */
+            revokedAt: string;
+            /** @description null when the earlier certificate was revoked automatically. */
+            note: string | null;
+        };
+        AdminCertificateDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            batchId: string;
+            /**
+             * Format: uuid
+             * @description The attendance record or past event the certificate is for.
+             */
+            participationId: string;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /** @enum {string} */
+            status: "pending" | "approved" | "rejected" | "cancelled" | "revoked";
+            volunteer: components["schemas"]["AdminCertificatePersonDto"];
+            /** @description The name printed on the certificate. */
+            volunteerName: string;
+            eventTitle: string;
+            /** Format: uuid */
+            organizationId: string;
+            organizationName: string;
+            /** Format: date */
+            eventDate: string;
+            /** @description Verified hours; null for competitions. */
+            hours: number | null;
+            praise: string | null;
+            /** @enum {string|null} */
+            praiseBy: "organization" | "administrator" | null;
+            /** @description Why the certificate was rejected. */
+            reviewNote: string | null;
+            /**
+             * @description The verification code in display form, once approved.
+             * @example 7K3M-9QXR-2B4N-HT6W
+             */
+            code: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            reviewedAt: string | null;
+            /** Format: date-time */
+            issuedAt: string | null;
+            /** Format: date-time */
+            revokedAt: string | null;
+            /** @description null when the certificate was revoked automatically. */
+            revokeNote: string | null;
+            /** @description The latest earlier revoked certificate of the same participation. */
+            reissueOf: components["schemas"]["CertificateReissueDto"] | null;
+        };
+        AdminCertificateBatchDto: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: date */
+            eventDate: string;
+            /** @enum {string} */
+            source: "vacancy" | "pastEvent";
+            /**
+             * Format: uuid
+             * @description The opportunity (vacancy) or the past-event roster (pastEvent) the batch was issued for.
+             */
+            eventId: string;
+            organization: components["schemas"]["CertificateBatchOrganizationDto"];
+            counts: components["schemas"]["CertificateBatchCountsDto"];
+            /** Format: date-time */
+            createdAt: string;
+            /** @description Waiting first (praised ones first), then approved, rejected, revoked and cancelled. */
+            certificates: components["schemas"]["AdminCertificateDto"][];
+        };
+        DecideCertificateBatchDto: {
+            /** @enum {string} */
+            decision: "approve" | "reject";
+            /** @description Required when rejecting; shown to the organisation. */
+            note?: string;
+        };
+        CertificateBatchDecisionDto: {
+            approved: number;
+            rejected: number;
+            /** @description Waiting certificates left pending because they are no longer eligible. */
+            skipped: number;
+        };
+        ApproveCertificateDto: {
+            /** @description Omit to keep the praise as it is, send null to remove it, or send text to correct it. */
+            praise?: string | null;
+        };
+        CertificateNoteDto: {
+            note: string;
+        };
+        CertificatePraiseDto: {
+            /** @description null removes the praise and its credit. */
+            praise: string | null;
+            /**
+             * @description Who the praise is credited to. Omitted keeps the current credit, or administrator when there was no praise.
+             * @enum {string}
+             */
+            praiseBy?: "organization" | "administrator";
+        };
+        AdminCertificateListDto: {
+            items: components["schemas"]["AdminCertificateDto"][];
+            total: number;
         };
         ReplacePasswordDto: {
             temporaryPassword: string;
@@ -4963,6 +6090,10 @@ export interface components {
             status: "open" | "resolved";
             version: number;
         };
+        DirectoryEntryDto: {
+            id: string;
+            name: components["schemas"]["LocalizedNameDto"];
+        };
         PublicProfileStatsDto: {
             attendedEvents: number;
             confirmedHours: number;
@@ -4984,6 +6115,25 @@ export interface components {
             xpAwarded: number;
             countsTowardProgress: boolean;
         };
+        PublicDeductionDto: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description no_show: an unexcused no-show penalty from an event result; adjustment: XP an administrator took away; reset: the milestone XP reset when rewards changed.
+             * @enum {string}
+             */
+            kind: "no_show" | "adjustment" | "reset";
+            xp: number;
+            /** @description The administrator's reason for an adjustment; null for a no-show and a reset. */
+            reason: string | null;
+            /**
+             * Format: date-time
+             * @description When it happened: the event start for a no-show, the moment it was recorded otherwise.
+             */
+            date: string;
+            opportunityTitle: string | null;
+            organization: string | null;
+        };
         PublicProfileDto: {
             verification: components["schemas"]["VerificationDto"];
             /** @example Aziza Karimova */
@@ -4998,10 +6148,20 @@ export interface components {
             region?: "andijan" | "bukhara" | "fergana" | "jizzakh" | "kashkadarya" | "khorezm" | "namangan" | "navoiy" | "samarkand" | "sirdaryo" | "surkhandarya" | "tashkent-region" | "tashkent-city" | "karakalpakstan" | null;
             /** @enum {string|null} */
             hometownRegion?: "andijan" | "bukhara" | "fergana" | "jizzakh" | "kashkadarya" | "khorezm" | "namangan" | "navoiy" | "samarkand" | "sirdaryo" | "surkhandarya" | "tashkent-region" | "tashkent-city" | "karakalpakstan" | null;
-            /** @example Tashkent */
+            /**
+             * @description The district name in Uzbek once chosen, else the old free text.
+             * @example Chilonzor tumani
+             */
             city: string;
-            /** @example School 110 */
+            district?: components["schemas"]["DirectoryEntryDto"] | null;
+            /**
+             * @description The institution name in Uzbek once chosen, empty on a gap year, else the old free text.
+             * @example 45-son maktab
+             */
             school: string;
+            /** @enum {string|null} */
+            educationType?: "school" | "university" | "gap_year" | null;
+            institution?: components["schemas"]["DirectoryEntryDto"] | null;
             /** @example 11 */
             gradeYear: string;
             languages: string[];
@@ -5021,13 +6181,146 @@ export interface components {
             joinedAt?: string | null;
             /** @enum {string} */
             level: "newcomer" | "volunteer" | "supervisor" | "coordinator" | "leader";
+            /** @description Net experience points. Negative when penalties and deductions outweigh what was earned; the leaderboard still ranks from zero. */
             xp: number;
             stats: components["schemas"]["PublicProfileStatsDto"];
             pastEvents: components["schemas"]["PublicPastEventDto"][];
-            /** @description Attended events and past events, newest first. Empty when hidden. */
+            /** @description Attended events and past events, newest first. */
             activity: components["schemas"]["PublicActivityDto"][];
-            /** @description Claimed rewards. Empty when activity is hidden. */
+            /** @description Issued certificates, valid and revoked: the total of GET /public/profiles/{username}/certificates. */
+            certificateCount: number;
+            /** @description Claimed rewards. */
             rewards: components["schemas"]["CheckpointRewardHistoryDto"][];
+            /** @description Every loss of experience points, newest first, at most 50: unexcused no-show penalties, administrator deductions with their reason, and the milestone reset. */
+            deductions: components["schemas"]["PublicDeductionDto"][];
+        };
+        PublicStatsDto: {
+            /**
+             * @description Every volunteer account that was not merged into another, the same count as the admin dashboard and the leaderboard volunteerTotal
+             * @example 3940
+             */
+            volunteerTotal: number;
+        };
+        PublicOpportunityOrganizationDto: {
+            /** @example Youth Volunteer Club */
+            name: string;
+            /** Format: uri */
+            logoUrl: string | null;
+            verified: boolean;
+        };
+        PublicOpportunityXpDto: {
+            /** @example 10 */
+            min: number;
+            /** @example 50 */
+            max: number;
+        };
+        PublicOpportunitySummaryDto: {
+            /** @example community-library-day */
+            slug: string;
+            title: string;
+            /** @enum {string} */
+            kind: "volunteering" | "competition";
+            organization: components["schemas"]["PublicOpportunityOrganizationDto"];
+            /** @enum {string} */
+            region: "andijan" | "bukhara" | "fergana" | "jizzakh" | "kashkadarya" | "khorezm" | "namangan" | "navoiy" | "samarkand" | "sirdaryo" | "surkhandarya" | "tashkent-region" | "tashkent-city" | "karakalpakstan";
+            city: string | null;
+            locationName: string | null;
+            /** @enum {string} */
+            format: "onsite" | "remote" | "hybrid";
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string | null;
+            /** Format: date-time */
+            applicationDeadline: string;
+            /** Format: uri */
+            imageUrl: string | null;
+            /** @description Estimated volunteering hours; null for a competition */
+            hours: number | null;
+            /** @description Volunteering: hours times XP per hour. Competition: taking part to winning. */
+            xp: components["schemas"]["PublicOpportunityXpDto"] | null;
+            /** @description XP per confirmed hour for volunteering; null for a competition */
+            xpPerHour: number | null;
+            /** @description Every application that was sent, the count organisers see: drafts excluded, withdrawn and decided ones included */
+            applicantCount: number;
+            /** @description True exactly when the app would take an application: status open, deadline ahead and a place left */
+            open: boolean;
+            /** @description Places the organiser asked for; null when unlimited */
+            capacity: number | null;
+            /** @description Places not yet taken by accepted volunteers; null when unlimited */
+            spotsRemaining: number | null;
+            /** @enum {string} */
+            acceptanceMode: "manual" | "automatic";
+        };
+        PublicOpportunityListDto: {
+            items: components["schemas"]["PublicOpportunitySummaryDto"][];
+            page: number;
+            pageSize: number;
+            total: number;
+        };
+        PublicOpportunityScheduleDayDto: {
+            /** @example 2026-12-15 */
+            date: string;
+            /** @example 09:00 */
+            startTime: string;
+            /** @example 13:00 */
+            endTime: string;
+        };
+        PublicOpportunityDetailDto: {
+            /** @example community-library-day */
+            slug: string;
+            title: string;
+            /** @enum {string} */
+            kind: "volunteering" | "competition";
+            organization: components["schemas"]["PublicOpportunityOrganizationDto"];
+            /** @enum {string} */
+            region: "andijan" | "bukhara" | "fergana" | "jizzakh" | "kashkadarya" | "khorezm" | "namangan" | "navoiy" | "samarkand" | "sirdaryo" | "surkhandarya" | "tashkent-region" | "tashkent-city" | "karakalpakstan";
+            city: string | null;
+            locationName: string | null;
+            /** @enum {string} */
+            format: "onsite" | "remote" | "hybrid";
+            /** Format: date-time */
+            startsAt: string;
+            /** Format: date-time */
+            endsAt: string | null;
+            /** Format: date-time */
+            applicationDeadline: string;
+            /** Format: uri */
+            imageUrl: string | null;
+            /** @description Estimated volunteering hours; null for a competition */
+            hours: number | null;
+            /** @description Volunteering: hours times XP per hour. Competition: taking part to winning. */
+            xp: components["schemas"]["PublicOpportunityXpDto"] | null;
+            /** @description XP per confirmed hour for volunteering; null for a competition */
+            xpPerHour: number | null;
+            /** @description Every application that was sent, the count organisers see: drafts excluded, withdrawn and decided ones included */
+            applicantCount: number;
+            /** @description True exactly when the app would take an application: status open, deadline ahead and a place left */
+            open: boolean;
+            /** @description Places the organiser asked for; null when unlimited */
+            capacity: number | null;
+            /** @description Places not yet taken by accepted volunteers; null when unlimited */
+            spotsRemaining: number | null;
+            /** @enum {string} */
+            acceptanceMode: "manual" | "automatic";
+            description: string;
+            requirements: string[];
+            essayPrompt: string | null;
+            /** @description Tashkent-time days, sorted */
+            schedule: components["schemas"]["PublicOpportunityScheduleDayDto"][];
+            allDaysRequired: boolean;
+            /** Format: date-time */
+            publishedAt: string | null;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PublicOpportunitySitemapEntryDto: {
+            slug: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PublicOpportunitySitemapDto: {
+            items: components["schemas"]["PublicOpportunitySitemapEntryDto"][];
         };
         CreateBlogPostDto: {
             /** @enum {string} */
@@ -8149,6 +9442,299 @@ export interface operations {
             };
             /** @description Authentication or an upstream dependency is unavailable */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProfilesController_updatePlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProfilePlaceDto"];
+            };
+        };
+        responses: {
+            /** @description The saved profile */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Malformed request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The profile has not been created */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request body exceeds the configured limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProfilesController_updateVisibility: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateProfileVisibilityDto"];
+            };
+        };
+        responses: {
+            /** @description The saved profile */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Malformed request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The profile has not been created */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request body exceeds the configured limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DirectoriesController_districts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DistrictListDto"];
+                };
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DirectoriesController_mahallas: {
+        parameters: {
+            query: {
+                /** @description SOATO code of the district or city. */
+                districtId: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MahallaListDto"];
+                };
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DirectoriesController_institutions: {
+        parameters: {
+            query: {
+                type: "school" | "university";
+                /** @description SOATO code of a district. Schools need a district or a region. */
+                districtId?: string;
+                region?: "andijan" | "bukhara" | "fergana" | "jizzakh" | "kashkadarya" | "khorezm" | "namangan" | "navoiy" | "samarkand" | "sirdaryo" | "surkhandarya" | "tashkent-region" | "tashkent-city" | "karakalpakstan";
+                q?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstitutionListDto"];
+                };
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -13310,6 +14896,1580 @@ export interface operations {
             };
             /** @description Authenticated account cannot perform this operation */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PublicLeaderboardController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicLeaderboardDto"];
+                };
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CertificatesController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateListDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CertificatesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateDetailDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateNotFound: no issued certificate of yours has this id */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CertificatesController_pdf: {
+        parameters: {
+            query?: {
+                locale?: "uz" | "ru" | "en";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The certificate as an attachment */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateNotFound: no issued certificate of yours has this id */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateRevoked: a revoked certificate has no PDF */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PublicCertificatesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicCertificateDto"];
+                };
+            };
+            /** @description certificateNotFound: the code is malformed, unknown, or not issued */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PublicCertificatesController_pdf: {
+        parameters: {
+            query?: {
+                locale?: "uz" | "ru" | "en";
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The certificate as an attachment */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description certificateNotFound: the code is malformed, unknown, or not issued */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateRevoked: a revoked certificate has no PDF */
+            410: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PublicCertificatesController_profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                username: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicCertificateListDto"];
+                };
+            };
+            /** @description publicProfileNotFound: the profile is unavailable or not public */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrgCertificatesController_events: {
+        parameters: {
+            query?: {
+                q?: string;
+                page?: components["schemas"]["Object"];
+                pageSize?: components["schemas"]["Object"];
+                /** @description toIssue: someone was never sent a certificate or was returned. waiting: otherwise someone is still pending. issued: the rest. Omit for every event. */
+                state?: "toIssue" | "waiting" | "issued";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgCertificateEventPageDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description forbidden: not an organization account. organizationAccountRequired: the account is not linked to an organization. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrgCertificatesController_vacancyRoster: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgCertificateRosterDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description forbidden: not an organization account. organizationAccountRequired: the account is not linked to an organization. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateEventNotFound: no such opportunity here. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrgCertificatesController_pastEventRoster: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgCertificateRosterDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description forbidden: not an organization account. organizationAccountRequired: the account is not linked to an organization. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateEventNotFound: no such past event here. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrgCertificatesController_batches: {
+        parameters: {
+            query?: {
+                q?: string;
+                page?: components["schemas"]["Object"];
+                pageSize?: components["schemas"]["Object"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgCertificateBatchPageDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description forbidden: not an organization account. organizationAccountRequired: the account is not linked to an organization. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrgCertificatesController_createBatch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCertificateBatchDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgCertificateBatchDto"];
+                };
+            };
+            /** @description Malformed request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description forbidden: not an organization account. organizationAccountRequired: the account is not linked to an organization. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateEventNotFound: no such event here. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateAlreadyIssued { participationIds }: a pending or approved certificate exists. certificateBatchSubmissionConflict: the submissionId was used for a different batch. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request body exceeds the configured limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateNotEligible { participationIds }: not a verified attendee or approved participant of the event. validationFailed: invalid body. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrgCertificatesController_batch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgCertificateBatchDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description forbidden: not an organization account. organizationAccountRequired: the account is not linked to an organization. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateBatchNotFound: no such batch here. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrgCertificatesController_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgBatchCertificateDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description forbidden: not an organization account. organizationAccountRequired: the account is not linked to an organization. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateNotFound: no such certificate here. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description certificateNotPending: it was already reviewed or withdrawn. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_batches: {
+        parameters: {
+            query?: {
+                q?: string;
+                page?: components["schemas"]["Object"];
+                pageSize?: components["schemas"]["Object"];
+                /** @description waiting: at least one certificate still needs a decision, oldest first; reviewed: none does and at least one was decided, newest first. */
+                view?: "waiting" | "reviewed";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCertificateBatchPageDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_batch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCertificateBatchDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Requested resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecideCertificateBatchDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateBatchDecisionDto"];
+                };
+            };
+            /** @description Malformed request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Requested resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource state or uniqueness conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request body exceeds the configured limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApproveCertificateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCertificateDto"];
+                };
+            };
+            /** @description Malformed request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Requested resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource state or uniqueness conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request body exceeds the configured limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CertificateNoteDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCertificateDto"];
+                };
+            };
+            /** @description Malformed request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Requested resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource state or uniqueness conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request body exceeds the configured limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CertificateNoteDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCertificateDto"];
+                };
+            };
+            /** @description Malformed request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Requested resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource state or uniqueness conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request body exceeds the configured limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_praise: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CertificatePraiseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCertificateDto"];
+                };
+            };
+            /** @description Malformed request body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Requested resource was not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Resource state or uniqueness conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request body exceeds the configured limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authentication or an upstream dependency is unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminCertificatesController_userCertificates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCertificateListDto"];
+                };
+            };
+            /** @description Missing or invalid credentials */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Authenticated account cannot perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Requested resource was not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20745,6 +23905,160 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PublicStatsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicStatsDto"];
+                };
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PublicOpportunitiesController_list: {
+        parameters: {
+            query?: {
+                state?: "open" | "past";
+                kind?: "volunteering" | "competition";
+                q?: string;
+                page?: components["schemas"]["Object"];
+                pageSize?: components["schemas"]["Object"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicOpportunityListDto"];
+                };
+            };
+            /** @description Request validation failed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PublicOpportunitiesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicOpportunityDetailDto"];
+                };
+            };
+            /** @description No published opportunity has this slug */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request rate limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unexpected server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PublicOpportunitySitemapController_sitemap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicOpportunitySitemapDto"];
+                };
             };
             /** @description Request rate limit exceeded */
             429: {

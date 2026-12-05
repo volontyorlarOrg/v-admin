@@ -11,6 +11,41 @@ export type Endpoint = {
 };
 
 export const endpoints = {
+  certificateBatches: {
+    method: "GET",
+    path: "/admin/certificate-batches",
+    contract: "published",
+  },
+  certificateBatch: {
+    method: "GET",
+    path: "/admin/certificate-batches/{id}",
+    contract: "published",
+  },
+  decideCertificateBatch: {
+    method: "POST",
+    path: "/admin/certificate-batches/{id}/decide",
+    contract: "published",
+  },
+  approveCertificate: {
+    method: "POST",
+    path: "/admin/certificates/{id}/approve",
+    contract: "published",
+  },
+  rejectCertificate: {
+    method: "POST",
+    path: "/admin/certificates/{id}/reject",
+    contract: "published",
+  },
+  revokeCertificate: {
+    method: "POST",
+    path: "/admin/certificates/{id}/revoke",
+    contract: "published",
+  },
+  certificatePraise: {
+    method: "PUT",
+    path: "/admin/certificates/{id}/praise",
+    contract: "published",
+  },
   volunteerExportOptions: {
     method: "GET",
     path: "/admin/volunteer-exports/options",

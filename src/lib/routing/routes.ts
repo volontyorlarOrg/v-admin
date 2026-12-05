@@ -12,6 +12,7 @@ export const ROUTE_KEYS = [
   "users",
   "bulkAwards",
   "pastEvents",
+  "certificates",
   "attendance",
   "activity",
   "coordinators",
@@ -135,6 +136,15 @@ export const appRoutes: readonly AppRoute[] = [
     inNav: true,
     count: "pastEventRequests",
     icon: "calendar-clock",
+  },
+  {
+    key: "certificates",
+    hub: "volunteering",
+    path: "/certificates",
+    area: "portal",
+    guard: "session",
+    inNav: true,
+    icon: "award",
   },
   {
     key: "users",
@@ -311,6 +321,10 @@ export function userHref(id: string): string {
 
 export function reportHref(id: string): string {
   return `${navHref("reports")}/${encodeURIComponent(id)}`;
+}
+
+export function certificateBatchHref(id: string): string {
+  return `${navHref("certificates")}/${encodeURIComponent(id)}`;
 }
 
 export function pastEventHref(id: string): string {

@@ -52,6 +52,7 @@
     "blog": "Blog",
     "bulkAwards": "Ommaviy mukofotlash",
     "pastEvents": "Oʻtgan tadbirlar",
+    "certificates": "Sertifikatlar",
     "reports": "Muammo xabarlari",
     "legal": "Maʼlumot soʻrovlari",
     "account": "Hisob",
@@ -2339,6 +2340,110 @@
       "rosterNotFound": "Bu tadbir endi mavjud emas.",
       "eventVolunteerUnavailable": "Ishtirokchilardan birining hisobi endi faol emas, shuning uchun hech kim tasdiqlanmadi. Quyida oʻsha ishtirokchini rad eting, keyin qolganlarini tasdiqlang.",
       "eventRosterDuplicate": "Ikki ishtirokchi endi bitta birlashtirilgan hisob, shuning uchun hech kim tasdiqlanmadi. Quyida takrorini rad eting, keyin qolganlarini tasdiqlang."
+    }
+  },
+  "certificates": {
+    "title": "Sertifikatlar",
+    "description": "Tashkilotlar tasdiqlashga yuborgan sertifikatlar. Siz tasdiqlaganingizdan keyingina volontyor sertifikatini koʻradi va uni istalgan kishi tekshira oladi.",
+    "views": {
+      "label": "Sertifikat soʻrovlari",
+      "waiting": "Kutilmoqda",
+      "reviewed": "Koʻrib chiqilgan"
+    },
+    "list": {
+      "title": {
+        "waiting": "Qaror kutilmoqda",
+        "reviewed": "Koʻrib chiqilgan"
+      },
+      "countLabel": "soʻrov",
+      "search": "Tadbir yoki tashkilot boʻyicha qidirish",
+      "empty": {
+        "waiting": "Qaror kutayotgan soʻrov yoʻq",
+        "waitingDescription": "Tashkilot sertifikatlarni tasdiqlashga yuborganda, ular shu yerda chiqadi.",
+        "reviewed": "Hali koʻrib chiqilgan soʻrov yoʻq",
+        "noMatches": "Bu qidiruvga mos soʻrov yoʻq"
+      }
+    },
+    "source": {
+      "vacancy": "Vakansiya",
+      "pastEvent": "Oʻtgan tadbir"
+    },
+    "people": "{count, plural, other {# volontyor}}",
+    "praised": "Maqtov bilan: {count}",
+    "sent": "Yuborilgan: {when}",
+    "state": {
+      "waiting": "Kutilmoqda: {count}",
+      "approved": "Tasdiqlangan",
+      "partlyApproved": "Qisman tasdiqlangan",
+      "rejected": "Rad etilgan",
+      "withdrawn": "Qaytarib olingan"
+    },
+    "status": {
+      "pending": "Kutilmoqda",
+      "approved": "Tasdiqlangan",
+      "rejected": "Rad etilgan",
+      "cancelled": "Qaytarib olingan",
+      "revoked": "Bekor qilingan"
+    },
+    "batch": {
+      "decision": "Kutayotganlarning hammasi uchun qaror",
+      "description": "Tasdiqlaganda har bir volontyorning QR kodli sertifikati yaratiladi va unga xabar beriladi. Maqtovni keyin ham tahrirlash yoki sertifikatni bekor qilish mumkin.",
+      "recipients": "Oluvchilar",
+      "countLabel": "oluvchi",
+      "decideHelp": "Kutayotganlarning hammasi uchun birdan yoki quyida har biri boʻyicha alohida qaror qiling.",
+      "approveAll": "Hammasini tasdiqlash ({count})",
+      "approveRemaining": "Qolganlarini tasdiqlash ({count})",
+      "approveAllPrompt": "{count, plural, other {# ta sertifikat}} yaratilib, volontyorlarga xabar berilsinmi?{praised, plural, =0 {} other { Maqtov bilan: #.}}",
+      "approveAllSuccess": "{count, plural, other {# ta sertifikat}} tasdiqlandi.",
+      "rejectAll": "Hammasini rad etish ({count})",
+      "rejectRemaining": "Qolganlarini rad etish ({count})",
+      "rejectAllHelp": "Tashkilotga koʻrsatiladi. Kutayotganlarning hammasi shu sabab bilan rad etiladi va tashkilot ularni qayta yuborishi mumkin.",
+      "rejectAllSuccess": "Kutayotganlarning hammasi rad etildi.",
+      "hours": "{count, plural, other {# soat}}",
+      "code": "Kod {code}",
+      "reviewNote": "Izoh: {note}",
+      "reissue": "Qayta berish · {date} da bekor qilingan: {reason}",
+      "reissueAutomatic": "Qayta berish · {date} da avtomatik bekor qilingan",
+      "revokedAutomatically": "Avtomatik bekor qilindi: u tasdiqlagan davomat yoki oʻtgan tadbir oʻzgartirildi."
+    },
+    "row": {
+      "decision": "Sertifikat boʻyicha qaror",
+      "approve": "Tasdiqlash",
+      "approvePrompt": "{name} uchun sertifikat tasdiqlansinmi?",
+      "approveSuccess": "{name} uchun sertifikat tasdiqlandi.",
+      "reject": "Rad etish",
+      "rejectNote": "Rad etish sababi",
+      "rejectHelp": "Tashkilotga koʻrsatiladi; u sertifikatni qayta yuborishi mumkin.",
+      "rejectSuccess": "{name} uchun sertifikat rad etildi.",
+      "revoke": "Bekor qilish",
+      "revokeNote": "Bekor qilish sababi",
+      "revokeHelp": "Bundan buyon tekshirish sahifasida sertifikat bekor qilingani koʻrsatiladi va uni yuklab boʻlmaydi. Tashkilot bu sababni koʻradi va sertifikatni qayta yuborishi mumkin.",
+      "revokeConfirm": "Sertifikatni bekor qilish",
+      "revokeSuccess": "{name} uchun sertifikat bekor qilindi."
+    },
+    "praise": {
+      "by": {
+        "organization": "{organization} maqtovi",
+        "administrator": "Volontyorlar jamoasi maqtovi"
+      },
+      "add": "Maqtov qoʻshish",
+      "edit": "Maqtovni tahrirlash",
+      "description": "Sertifikatda chop etiladi va tekshirish sahifasida koʻrsatiladi. Faqat maqtovni va u kim nomidan berilganini oʻzgartirish mumkin: volontyor ismi, tadbir, tashkilot, tadbir sanasi, soatlar, berilgan vaqt va kod avtomatik belgilanadi. Maqtovni olib tashlash uchun maydonni boʻsh qoldiring.",
+      "field": "Maqtov",
+      "help": "500 belgigacha.",
+      "credit": "Kim nomidan",
+      "team": "Volontyorlar jamoasi",
+      "save": "Maqtovni saqlash",
+      "saved": "Maqtov saqlandi."
+    },
+    "errors": {
+      "certificateNotFound": "Bu sertifikat endi mavjud emas.",
+      "certificateNotPending": "Bu sertifikat boʻyicha allaqachon qaror qabul qilingan.",
+      "certificateNotApproved": "Faqat tasdiqlangan sertifikatni bekor qilish mumkin.",
+      "certificateNotEditable": "Maqtovni faqat kutilayotgan yoki tasdiqlangan sertifikatda oʻzgartirish mumkin.",
+      "certificateBatchDecided": "Bu soʻrovdagi barcha sertifikatlar boʻyicha allaqachon qaror qabul qilingan.",
+      "certificateNoLongerEligible": "Bu ishtirok endi hisobga olinmaydi, shuning uchun sertifikat berib boʻlmaydi. Uni izoh bilan rad eting.",
+      "certificateBatchPartlyApproved": "Baʼzi sertifikatlar tasdiqlanmadi, chunki ishtirok endi hisobga olinmaydi. Ular hali kutmoqda: izoh bilan rad eting."
     }
   },
   "journey": {

@@ -52,6 +52,7 @@
     "blog": "Blog",
     "bulkAwards": "Bulk awards",
     "pastEvents": "Past events",
+    "certificates": "Certificates",
     "reports": "Reports",
     "legal": "Data requests",
     "account": "Account",
@@ -2339,6 +2340,110 @@
       "rosterNotFound": "That event no longer exists.",
       "eventVolunteerUnavailable": "One participant's account is no longer active, so nobody was approved. Reject that participant below, then approve the rest.",
       "eventRosterDuplicate": "Two participants are now one merged account, so nobody was approved. Reject the duplicate below, then approve the rest."
+    }
+  },
+  "certificates": {
+    "title": "Certificates",
+    "description": "Certificates organisations sent for approval. A volunteer sees a certificate, and anyone can verify it, only after you approve it.",
+    "views": {
+      "label": "Certificate requests",
+      "waiting": "Waiting",
+      "reviewed": "Reviewed"
+    },
+    "list": {
+      "title": {
+        "waiting": "Waiting for a decision",
+        "reviewed": "Reviewed"
+      },
+      "countLabel": "requests",
+      "search": "Search by event or organisation",
+      "empty": {
+        "waiting": "Nothing waits for a decision",
+        "waitingDescription": "When an organisation sends certificates for approval, they appear here.",
+        "reviewed": "No reviewed requests yet",
+        "noMatches": "No requests match this search"
+      }
+    },
+    "source": {
+      "vacancy": "Vacancy",
+      "pastEvent": "Past event"
+    },
+    "people": "{count, plural, one {# volunteer} other {# volunteers}}",
+    "praised": "With praise: {count}",
+    "sent": "Sent {when}",
+    "state": {
+      "waiting": "Waiting: {count}",
+      "approved": "Approved",
+      "partlyApproved": "Partly approved",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
+    },
+    "status": {
+      "pending": "Waiting",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Withdrawn",
+      "revoked": "Revoked"
+    },
+    "batch": {
+      "decision": "Decision for everyone waiting",
+      "description": "Approving creates each volunteer's certificate with its QR code and tells them. You can still edit praise or revoke a certificate later.",
+      "recipients": "Recipients",
+      "countLabel": "recipients",
+      "decideHelp": "Decide for everyone still waiting, or one by one below.",
+      "approveAll": "Approve all ({count})",
+      "approveRemaining": "Approve remaining ({count})",
+      "approveAllPrompt": "Create {count, plural, one {# certificate} other {# certificates}} and tell the volunteers?{praised, plural, =0 {} other { # with praise.}}",
+      "approveAllSuccess": "{count, plural, one {# certificate} other {# certificates}} approved.",
+      "rejectAll": "Reject all ({count})",
+      "rejectRemaining": "Reject remaining ({count})",
+      "rejectAllHelp": "Shown to the organisation. Everyone still waiting is rejected with this reason, and the organisation can send them again.",
+      "rejectAllSuccess": "Everyone waiting was rejected.",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "code": "Code {code}",
+      "reviewNote": "Note: {note}",
+      "reissue": "Re-issue · revoked {date}: {reason}",
+      "reissueAutomatic": "Re-issue · revoked automatically {date}",
+      "revokedAutomatically": "Revoked automatically: the attendance or past event it certified was changed."
+    },
+    "row": {
+      "decision": "Decision on the certificate",
+      "approve": "Approve",
+      "approvePrompt": "Approve the certificate for {name}?",
+      "approveSuccess": "The certificate for {name} is approved.",
+      "reject": "Reject",
+      "rejectNote": "Why it is rejected",
+      "rejectHelp": "Shown to the organisation, which can send the certificate again.",
+      "rejectSuccess": "The certificate for {name} was rejected.",
+      "revoke": "Revoke",
+      "revokeNote": "Why it is revoked",
+      "revokeHelp": "From now on its verification page says it was revoked, and it can no longer be downloaded. The organisation sees this reason and can send the certificate again.",
+      "revokeConfirm": "Revoke certificate",
+      "revokeSuccess": "The certificate for {name} was revoked."
+    },
+    "praise": {
+      "by": {
+        "organization": "Praise from {organization}",
+        "administrator": "Praise from the Volontyorlar team"
+      },
+      "add": "Add praise",
+      "edit": "Edit praise",
+      "description": "Printed on the certificate and shown on its verification page. Only the praise and who it is credited to can be changed: the volunteer's name, event, organisation, event date, hours, issue time and code are set automatically. Leave the praise empty to remove it.",
+      "field": "Praise",
+      "help": "Up to 500 characters.",
+      "credit": "Credited to",
+      "team": "The Volontyorlar team",
+      "save": "Save praise",
+      "saved": "Praise saved."
+    },
+    "errors": {
+      "certificateNotFound": "This certificate no longer exists.",
+      "certificateNotPending": "This certificate has already been decided.",
+      "certificateNotApproved": "Only an approved certificate can be revoked.",
+      "certificateNotEditable": "Praise can be changed only on a waiting or approved certificate.",
+      "certificateBatchDecided": "Every certificate in this request has already been decided.",
+      "certificateNoLongerEligible": "This participation no longer counts, so the certificate cannot be issued. Reject it with a note instead.",
+      "certificateBatchPartlyApproved": "Some certificates were not approved because the participation no longer counts. They are still waiting: reject them with a note."
     }
   },
   "journey": {
